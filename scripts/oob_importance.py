@@ -2,8 +2,22 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
-RANDOM_STATE=42
-FEATURE_LABELS=["Accessibility","Comfort","Cleanliness","Safety","Green Quality","Maintenance","Seating Facilities","Fitness Equipment","Children's Facilities","Shading Facilities","WiFi"]
+
+RANDOM_STATE = 42
+FEATURE_LABELS = [
+    "Accessibility",
+    "Comfort",
+    "Cleanliness",
+    "Safety",
+    "Green Quality",
+    "Maintenance",
+    "Seating Facilities",
+    "Fitness Equipment",
+    "Children's Facilities",
+    "Shading Facilities",
+    "WiFi",
+]
+
 
 def oob_permutation_importance(
     model: RandomForestRegressor,
@@ -14,7 +28,9 @@ def oob_permutation_importance(
     n_samples, n_features = train_x_scaled.shape
     samples = model.estimators_samples_
 
-    def oob_prediction(feature_idx: int | None = None, rng: np.random.Generator | None = None) -> np.ndarray:
+    def oob_prediction(
+        feature_idx: int | None = None, rng: np.random.Generator | None = None
+    ) -> np.ndarray:
         pred_sum = np.zeros(n_samples)
         pred_count = np.zeros(n_samples)
         for tree, sample_idx in zip(model.estimators_, samples):
